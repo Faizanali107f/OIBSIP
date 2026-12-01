@@ -12,7 +12,7 @@ This repository holds all my task submissions for the Oasis Infobyte Internship 
 |---|------|------|--------|--------|
 | 2 | BMI Calculator | Advanced | [Python-Task2-BMICalculator](./Python-Task2-BMICalculator) | ✅ Completed |
 | 3 | Random Password Generator | Advanced | [Python-Task3-PasswordGenerator](./Python-Task3-PasswordGenerator) | ✅ Completed |
-| 4 | Basic Weather App | Advanced | [Python-Task4-WeatherApp](./Python-Task4-WeatherApp) | ⏳ Planned |
+| 4 | Basic Weather App | Advanced | [Python-Task4-WeatherApp](./Python-Task4-WeatherApp) | ✅ Completed |
 
 ## Tech Stack
 
