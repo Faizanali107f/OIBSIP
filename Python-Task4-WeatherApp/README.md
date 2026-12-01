@@ -5,7 +5,7 @@
 
 A desktop weather app. Search any city, or use your current location, to see live conditions, the next hours, and a 5-day forecast. Switch between °C and °F instantly.
 
-> Screenshots will be added here.
+![Lahore, live weather in °C](screenshots/01_lahore_celsius.png)
 
 ## Features
 
@@ -24,6 +24,14 @@ A desktop weather app. Search any city, or use your current location, to see liv
 - **Error handling shown in the window:** empty input, city not found, invalid or inactive API key, timeout, no internet, too many requests
 - **Responsive:** network calls run in a background thread, so the window never freezes
 - **API key kept out of the code:** read from a local `.env` file that Git ignores
+
+## Screenshots
+
+| Tokyo in °F | City not found |
+|---|---|
+| ![Tokyo](screenshots/02_tokyo_fahrenheit.png) | ![Error](screenshots/03_city_not_found.png) |
+
+Screenshots show live OpenWeatherMap data captured on 1 December 2026.
 
 ## Tech Stack
 

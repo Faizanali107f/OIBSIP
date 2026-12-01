@@ -269,13 +269,14 @@ class WeatherApp(tk.Tk):
         self.status.config(text="⚠ " + message, fg=ERROR)
 
     # ================= rendering =================
-    def _icon(self, code, small=False):
+    def _icon(self, code, shrink=1):
+        """Build a PhotoImage from cached PNG bytes; shrink=2 halves it, 3 makes it a third."""
         data = self.icon_cache.get(code)
         if not data:
             return None
         img = tk.PhotoImage(data=base64.b64encode(data))
-        if small:
-            img = img.subsample(2, 2)
+        if shrink > 1:
+            img = img.subsample(shrink, shrink)
         self.images.append(img)
         return img
 
@@ -310,7 +311,7 @@ class WeatherApp(tk.Tk):
             self.hour_row.columnconfigure(i, weight=1)
             tk.Label(cell, text=f"{h['time']:%H:%M}", bg="#f8fafc", fg=MUTED,
                      font=(FONT, 9)).pack(pady=(8, 0))
-            hi = self._icon(h["icon"], small=True)
+            hi = self._icon(h["icon"], shrink=2)
             tk.Label(cell, image=hi if hi else "", text="" if hi else h["condition"],
                      bg="#f8fafc").pack()
             tk.Label(cell, text=format_temp(h["temp"], u), bg="#f8fafc", fg=TEXT,
@@ -322,10 +323,10 @@ class WeatherApp(tk.Tk):
             w.destroy()
         for d in daily:
             row = tk.Frame(self.day_box, bg=CARD)
-            row.pack(fill="x", pady=1)
+            row.pack(fill="x", pady=4)
             tk.Label(row, text=f"{d['date']:%a %d %b}", bg=CARD, fg=TEXT, width=12, anchor="w",
                      font=(FONT, 10, "bold")).pack(side="left", padx=(4, 0))
-            di = self._icon(d["icon"], small=True)
+            di = self._icon(d["icon"], shrink=3)
             tk.Label(row, image=di if di else "", bg=CARD).pack(side="left")
             tk.Label(row, text=d["condition"], bg=CARD, fg=MUTED, width=12, anchor="w",
                      font=(FONT, 10)).pack(side="left")
